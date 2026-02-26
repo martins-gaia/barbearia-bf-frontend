@@ -1,0 +1,443 @@
+
+
+/* Importação de fontes luxuosas */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Cinzel:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #020617;    
+  
+  
+  --panel-bg: #0f172a;    
+  --gold: #f59e0b;        
+  --gold-hover: #d97706;  
+  --border: #1e293b;      
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
+}
+
+/* Base do Dashboard - Sem bordas brancas */
+.dashboard-body {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+ 
+  color: var(--text-main);
+  padding: 1rem; /* Reduzido para ganhar espaço em telas menores */
+  font-family: 'Inter', sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header Responsivo */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.5rem;
+  flex-wrap: wrap; /* Garante que não quebre em celulares */
+  gap: 1rem;
+}
+
+.title {
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-style: italic;
+  font-size: clamp(1.5rem, 5vw, 2.2rem); /* Tamanho adaptável */
+  margin: 0;
+  text-decoration: underline;
+}
+
+/* Stat Cards Menores e Responsivos */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background-color: var(--panel-bg);
+  padding: 1rem; /* Diminuído para ser mais elegante */
+  border-radius: 0.8rem;
+  border-bottom: 3px solid var(--gold);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  background-color: #1e293b;
+  transform: translateY(-3px);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  color: var(--gold);
+  font-size: 1.5rem;
+  font-weight: 900;
+  margin-top: 0.5rem;
+}
+
+/* Formulário Adaptável */
+.form-container {
+  background-color: var(--panel-bg);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.form-title {
+  font-size: 0.7rem;
+  color: var(--gold);
+  font-weight: bold;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.8rem;
+}
+
+.form-input {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  color: white;
+  padding: 0.7rem;
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+  outline: none;
+  width: 100%;
+}
+
+.form-input:focus {
+  border-color: var(--gold);
+}
+
+.btn-confirmar {
+  background-color: var(--gold);
+  color: black;
+  font-weight: 800;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  padding: 0.7rem;
+  font-size: 0.75rem;
+}
+
+.btn-confirmar:hover {
+  background-color: var(--gold-hover);
+}
+
+/* Tabela com scroll horizontal no celular */
+.table-wrapper {
+  background-color: var(--panel-bg);
+  border-radius: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+}
+
+.table-barber {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 800px; /* Garante que os dados não fiquem espremidos */
+}
+
+.table-barber thead {
+  background-color: rgba(30, 41, 59, 0.8);
+  color: var(--gold);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.table-barber th, .table-barber td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-barber tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.text-gold { color: var(--gold); font-weight: bold; }
+.text-muted { color: var(--text-muted); font-size: 0.8rem; }
+.font-bold { font-weight: 700; }
+
+/* Botão Finalizar */
+.btn-finalizar {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  border: 1px solid #22c55e;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.5rem;
+  font-size: 0.65rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-finalizar:hover {
+  background: #22c55e;
+  color: white;
+}
+/* ===== RELATÓRIO ===== */
+
+.relatorio-container {
+  margin-top: 40px;
+  padding: 25px;
+  background: var(--panel-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  
+}
+
+.relatorio-titulo {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.relatorio-filtro {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.relatorio-filtro input {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+ 
+  background-color: #1e293b;
+  color: var(--text-main);
+  outline: none;
+  transition: 0.3s;
+}
+
+.relatorio-filtro input:focus {
+  border-color: var(--gold);
+}
+
+.relatorio-filtro button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  background: var(--gold);
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.relatorio-filtro button:hover {
+  background: var(--gold-hover);
+  transform: translateY(-2px);
+}
+
+.relatorio-card {
+   background: var(--border);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--gold);
+ 
+}
+
+.relatorio-total {
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.relatorio-profissionais {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.relatorio-prof-card {
+  background: var(--panel-bg);
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  color: var(--text-main);
+  transition: 0.3s;
+}
+
+.relatorio-prof-card:hover {
+  border-color: var(--gold);
+  transform: scale(1.03);
+}
+
+.relatorio-prof-card span {
+  color: var(--text-muted);
+}
+
+.relatorio-prof-card strong {
+  color: var(--gold);
+}
+.relatorio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-fechar-relatorio {
+  background: transparent;
+ 
+  color: var(--text-muted);
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-fechar-relatorio:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.relatorio-lista {
+  margin-top: 20px;
+}
+
+.tabela-wrapper {
+  overflow-x: auto;
+}
+
+.relatorio-lista table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.relatorio-lista th {
+  padding: 12px;
+  text-align: left;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+}
+
+.relatorio-lista td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.relatorio-lista tbody tr:hover {
+  
+ 
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.btn-cancelar:hover {
+  opacity: 0.8;
+}
+.status-pendente {
+  color: orange;
+  font-weight: 600;
+}
+
+.status-finalizado {
+  color: #00c853;
+  font-weight: 600;
+}
+
+.status-cancelado {
+  color: #ff3b3b;
+  font-weight: 600;
+}
+
+
+.btn-cancelar {
+  background: rgba(177, 28, 28, 0.1);
+  color: #ff3b3b;
+  border: 1px solid #ff3b3b;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.5rem;
+  font-size: 0.65rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+ 
+
+
+}
+
+.btn-cancelar:hover {
+  opacity: 0.85;
+}
+/* ===== BOTÕES DE AÇÃO ===== */
+
+.acoes-botoes {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+/* FINALIZAR - VERDE PREMIUM */
+.btn-finalizar {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3);
+}
+
+.btn-finalizar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(34, 197, 94, 0.4);
+}
+
+/* CANCELAR - VERMELHO ELEGANTE */
+.btn-cancelar {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+}
+
+.btn-cancelar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(239, 68, 68, 0.4);
+}
